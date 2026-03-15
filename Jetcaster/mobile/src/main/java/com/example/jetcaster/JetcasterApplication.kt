@@ -17,6 +17,10 @@
 package com.example.jetcaster
 
 import android.app.Application
+import android.os.Trace
+import androidx.compose.runtime.Composer
+import androidx.compose.runtime.CompositionTracer
+import androidx.compose.runtime.InternalComposeTracingApi
 import coil.ImageLoader
 import coil.ImageLoaderFactory
 import dagger.hilt.android.HiltAndroidApp
@@ -25,10 +29,23 @@ import javax.inject.Inject
 /**
  * Application which sets up our dependency [Graph] with a context.
  */
+@InternalComposeTracingApi
 @HiltAndroidApp
 class JetcasterApplication :
     Application(),
     ImageLoaderFactory {
+
+    init {
+        Composer.setTracer(
+            object : CompositionTracer {
+                override fun traceEventStart(key: Int, dirty1: Int, dirty2: Int, info: String) = Trace.beginSection(info.takeLast(127))
+
+                override fun traceEventEnd() = Trace.endSection()
+
+                override fun isTraceInProgress(): Boolean = true
+            }
+        )
+    }
 
     @Inject lateinit var imageLoader: ImageLoader
 

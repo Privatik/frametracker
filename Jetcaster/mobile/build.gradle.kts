@@ -110,6 +110,8 @@ android {
 }
 
 dependencies {
+    implementation(project(":frameTracker"))
+
     val composeBom = platform(libs.androidx.compose.bom)
     implementation(composeBom)
     androidTestImplementation(composeBom)

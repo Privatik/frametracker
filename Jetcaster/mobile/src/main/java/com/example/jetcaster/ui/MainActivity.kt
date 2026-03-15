@@ -34,7 +34,6 @@ class MainActivity : ComponentActivity() {
         updateWidgetPreview(this)
         setContent {
             val displayFeatures = calculateDisplayFeatures(this)
-
             JetcasterTheme {
                 JetcasterApp(
                     displayFeatures,
